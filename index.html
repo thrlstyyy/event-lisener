@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Czy mogę już iść do domu</title>
+</head>
+<body>
+    <h1>Czy mogę już iść do domu</h1>
+    <p>
+        Godzina: 14:
+        <input type="number" id="minuty" placeholder="np. 30" min="0" max="59">
+    </p>
+    <button id="sprawdzBtn">Sprawdź</button>
+    <p id="komunikat"></p>
+    <script>
+        let przycisk = document.getElementById("sprawdzBtn");
+        let input = document.getElementById("minuty");
+        let komunikat = document.getElementById("komunikat");
+            przycisk.addEventListener("click", function () {
+            let minuty = parseInt(input.value);
+            if (isNaN(minuty) || minuty < 0 || minuty > 59) {
+                komunikat.textContent = "Podaj poprawną liczbę minut (0-59)";
+                komunikat.style.color = "black";
+                return;
+            }
+            if (minuty > 55) {
+                komunikat.textContent = "Czas rozpocząć popołudnie";
+                komunikat.style.color = "green";
+            } else {
+                komunikat.textContent = "Jeszcze się musimy pouczyć";
+                komunikat.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>
